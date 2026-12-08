@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHPS Academic Portal — নবম শ্রেণী</title>
+    <title>Class 9 Academic Portal | CHPS</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -44,13 +44,21 @@
             color: #f1f5f9;
         }
 
-        /* Subtle Architectural Dot Grid */
+        /* Subtle Dot Grid */
         .bg-architectural {
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
             background-size: 28px 28px;
         }
         html.dark .bg-architectural {
             background-image: radial-gradient(#1e293b 1px, transparent 1px);
+        }
+
+        /* Original Top Header Gradient */
+        .nav-gradient { 
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #1d4ed8 100%); 
+        }
+        html.dark .nav-gradient { 
+            background: linear-gradient(135deg, #0f172a 0%, #172554 100%); 
         }
 
         /* Clean Surface Cards */
@@ -102,10 +110,7 @@
             animation: checkPop 0.3s var(--ease-spring);
         }
 
-        /* Modal Backdrop & Dialog Transition */
-        .modal-backdrop {
-            transition: opacity 0.2s ease;
-        }
+        /* Modal Animation */
         .modal-dialog {
             animation: dialogIn 0.28s var(--ease-spring) forwards;
         }
@@ -139,170 +144,153 @@
       gtag('config', 'G-F51P05MRNH');
     </script>
 </head>
-<body class="bg-architectural min-h-screen flex flex-col justify-between">
+<body class="bg-architectural min-h-screen flex flex-col justify-between pb-10">
 
-    <!-- ================= TOP NAVIGATION ================= -->
-    <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <!-- School Identity -->
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-sm">
-                    CHPS
-                </div>
-                <div>
-                    <h1 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-tight">
-                        চিলড্রেনস হোম পাবলিক স্কুল
-                    </h1>
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        নবম শ্রেণী • একাডেমিক পোর্টাল
-                    </p>
-                </div>
+    <!-- ================= ORIGINAL TOP HEADER ================= -->
+    <header class="nav-gradient text-white py-8 shadow-lg transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight">চিলড্রেনস হোম পাবলিক স্কুল</h1>
+                <p class="text-sm font-bold text-white mt-1">অধ্যক্ষ: ফজলুর রহমান</p>
+                <p class="text-xs font-semibold text-blue-200">পরিচালক: শামসুদ্দিন আহমেদ শাওন</p>
+                <p class="text-blue-100 font-medium mt-1">নবম শ্রেণী - একাডেমিক ড্যাশবোর্ড</p>
             </div>
-
-            <!-- Utility Controls -->
-            <div class="flex items-center gap-2">
-                <button onclick="openModal('studyTimerModal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
-                    <span class="hidden sm:inline">স্টাডি টাইমার</span>
+            
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+                <!-- Study Timer Button -->
+                <button onclick="openModal('studyTimerModal')" class="bg-white/15 hover:bg-white/25 px-3.5 py-2.5 rounded-xl backdrop-blur-sm border border-white/20 text-white transition flex items-center gap-1.5 text-xs font-bold" title="স্টাডি ফোকাস টাইমার">
+                    <i data-lucide="timer" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">ফোকাস টাইমার</span>
                 </button>
 
-                <button onclick="openModal('quickNoteModal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                    <i data-lucide="file-edit" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
+                <!-- Quick Note Button -->
+                <button onclick="openModal('quickNoteModal')" class="bg-white/15 hover:bg-white/25 px-3.5 py-2.5 rounded-xl backdrop-blur-sm border border-white/20 text-white transition flex items-center gap-1.5 text-xs font-bold" title="আমার নোটবুক">
+                    <i data-lucide="notebook-pen" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">নোটবুক</span>
                 </button>
 
-                <div class="h-5 w-[1px] bg-slate-200 dark:bg-slate-800 mx-0.5"></div>
-
-                <button onclick="toggleDarkMode()" aria-label="থিম পরিবর্তন" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                    <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden"></i>
-                    <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4"></i>
+                <!-- Dark Mode Toggle Button -->
+                <button onclick="toggleDarkMode()" id="darkModeBtn" class="bg-white/20 hover:bg-white/30 px-3.5 py-2.5 rounded-xl backdrop-blur-sm border border-white/20 text-white transition flex items-center gap-1.5 text-xs font-bold" title="ডার্ক/লাইট মোড টগল">
+                    <span id="darkIcon">🌙</span>
+                    <span id="darkText">ডার্ক মোড</span>
                 </button>
+
+                <!-- Date Box -->
+                <div class="text-right bg-white/20 px-4 py-2 rounded-xl backdrop-blur-sm border border-white/15">
+                    <p class="text-[10px] uppercase font-bold tracking-widest text-blue-50">আজকের তারিখ</p>
+                    <p id="currentDate" class="text-sm sm:text-base font-bold"></p>
+                </div>
             </div>
         </div>
     </header>
 
     <!-- ================= MAIN WORKSPACE ================= -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 w-full space-y-8">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 flex-1 w-full space-y-8">
 
-        <!-- Top Overview Grid (School Info + Next Exam Countdown) -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            
-            <!-- Left: Academic Overview & Notice -->
-            <div class="lg:col-span-7 surface-card rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/70 px-2.5 py-1 rounded-md border border-indigo-100 dark:border-indigo-900">
-                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
-                            <span id="currentDate">লোড হচ্ছে...</span>
-                        </span>
-                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                            অধ্যক্ষ: <strong class="text-slate-700 dark:text-slate-200">ফজলুর রহমান</strong> • পরিচালক: <strong class="text-slate-700 dark:text-slate-200">শামসুদ্দিন আহমেদ শাওন</strong>
-                        </div>
+        <!-- Notice Box -->
+        <div class="bg-amber-50/95 dark:bg-amber-950/40 border-l-4 border-amber-500 p-4 rounded-xl shadow-sm dark:border-amber-600 transition-colors flex items-center justify-between gap-3">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 text-amber-600 dark:text-amber-400 font-bold mr-3">📢 নোটিশ:</div>
+                <div id="displayNotice" class="text-amber-900 dark:text-amber-200 font-semibold text-sm leading-relaxed"></div>
+            </div>
+        </div>
+
+        <!-- Countdown + Quick Action Strip -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Countdown Card -->
+            <div class="lg:col-span-7 surface-card rounded-2xl p-6 text-center flex flex-col justify-center">
+                <div class="flex items-center justify-center gap-2 mb-1">
+                    <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+                        পরবর্তী সাপ্তাহিক পরীক্ষা
+                    </span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1">
+                    বিষয়: জীববিজ্ঞান ও পদার্থবিজ্ঞান
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-4">
+                    প্রতি শনিবার সকাল ৯:০০ ঘটিকায় শুরু
+                </p>
+                
+                <div id="countdownTimer" class="grid grid-cols-4 gap-2.5 sm:gap-3 max-w-md mx-auto w-full">
+                    <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl">
+                        <span id="days" class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-indigo-400 block tabular-nums">০০</span>
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-400">দিন</span>
                     </div>
-
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
-                        দৈনিক পাঠ ও পরীক্ষার ড্যাশবোর্ড
-                    </h2>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
-                        প্রতিদিনের শ্রেণিকক্ষের পড়া, বাড়ির কাজ এবং সাপ্তাহিক পরীক্ষার সিলেবাস ও সময়সূচি এখান থেকে নিয়মিত অনুসরণ করো।
-                    </p>
-
-                    <!-- Clean Notice Box -->
-                    <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 flex items-start gap-3">
-                        <i data-lucide="bell-ring" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
-                        <div class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 font-medium leading-relaxed">
-                            <span class="font-bold text-amber-800 dark:text-amber-300">জরুরি নোটিশ: </span>
-                            <span id="displayNotice"></span>
-                        </div>
+                    <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl">
+                        <span id="hours" class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-indigo-400 block tabular-nums">০০</span>
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-400">ঘণ্টা</span>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-xl">
+                        <span id="minutes" class="text-2xl sm:text-3xl font-black text-indigo-700 dark:text-indigo-400 block tabular-nums">০০</span>
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-400">মিনিট</span>
+                    </div>
+                    <div class="bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/60 p-3 rounded-xl">
+                        <span id="seconds" class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-300 block tabular-nums">০০</span>
+                        <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300">সেকেন্ড</span>
                     </div>
                 </div>
-
-                <!-- Quick Navigation Buttons -->
-                <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3">
-                    <button onclick="openModal('routineModal')" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm">
-                        <i data-lucide="calendar" class="w-4 h-4"></i>
-                        পরীক্ষার রুটিন
-                    </button>
-                    <button onclick="openModal('syllabusModal')" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-2">
-                        <i data-lucide="book-marked" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-                        একাডেমিক সিলেবাস
-                    </button>
-                </div>
+                <p id="examFinishedMsg" class="hidden text-emerald-600 dark:text-emerald-400 font-bold mt-3 text-base">🎉 পরীক্ষা শুরু হয়ে গেছে অথবা শেষ হয়েছে!</p>
             </div>
 
-            <!-- Right: Clean Countdown Card -->
-            <div class="lg:col-span-5 surface-card rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-900 dark:to-[#0f172a] text-white border-slate-800">
+            <!-- Routine, Syllabus & Study Motivation Card -->
+            <div class="lg:col-span-5 surface-card rounded-2xl p-6 flex flex-col justify-between gap-4">
                 <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 bg-indigo-500/15 border border-indigo-400/20 px-2.5 py-1 rounded-md">
-                            সাপ্তাহিক পরীক্ষা
-                        </span>
-                        <span class="text-xs text-slate-400 font-medium">শনিবার • সকাল ৯:০০</span>
-                    </div>
-
-                    <h3 class="text-xl font-extrabold text-white mb-1">
-                        জীববিজ্ঞান ও পদার্থবিজ্ঞান
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">একাডেমিক রিসোর্স ও প্রস্তুতি</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+                        পরীক্ষার রুটিন ও সিলেবাস দেখো
                     </h3>
-                    <p class="text-xs text-slate-400">
-                        পরীক্ষা শুরু হতে বাকি সময়
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                        সাপ্তাহিক পরীক্ষা এবং দ্বিতীয় সাময়িক পরীক্ষার পূর্ণাঙ্গ সিলেবাস ও সময়সূচি এক ক্লিকেই দেখে নাও।
                     </p>
                 </div>
 
-                <!-- Minimalist Countdown Grid -->
-                <div id="countdownTimer" class="grid grid-cols-4 gap-2.5 my-5">
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
-                        <span id="days" class="text-2xl sm:text-3xl font-extrabold text-white block tabular-nums">০০</span>
-                        <span class="text-[11px] text-slate-400 font-semibold">দিন</span>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
-                        <span id="hours" class="text-2xl sm:text-3xl font-extrabold text-white block tabular-nums">০০</span>
-                        <span class="text-[11px] text-slate-400 font-semibold">ঘণ্টা</span>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
-                        <span id="minutes" class="text-2xl sm:text-3xl font-extrabold text-white block tabular-nums">০০</span>
-                        <span class="text-[11px] text-slate-400 font-semibold">মিনিট</span>
-                    </div>
-                    <div class="bg-indigo-500/20 border border-indigo-400/30 rounded-xl p-3 text-center">
-                        <span id="seconds" class="text-2xl sm:text-3xl font-extrabold text-indigo-300 block tabular-nums">০০</span>
-                        <span class="text-[11px] text-indigo-200 font-semibold">সেকেন্ড</span>
-                    </div>
+                <div class="flex flex-wrap gap-3 pt-1">
+                    <button onclick="openModal('routineModal')" class="flex-1 min-w-[130px] bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                        পরীক্ষার রুটিন
+                    </button>
+                    <button onclick="openModal('syllabusModal')" class="flex-1 min-w-[130px] bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                        পরীক্ষার সিলেবাস
+                    </button>
                 </div>
-                <p id="examFinishedMsg" class="hidden text-emerald-400 font-bold text-sm my-4">পরীক্ষা শুরু হয়েছে অথবা সম্পন্ন হয়েছে।</p>
 
-                <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                    <span>সিলেবাস: জীববিজ্ঞান (৩য়, ৭ম) ও পদার্থ (৫ম, ৬ষ্ঠ)</span>
-                    <button onclick="openModal('syllabusModal')" class="text-indigo-300 hover:text-white font-bold transition">দেখুন →</button>
+                <!-- Daily Study Status Note -->
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs">
+                    <span class="text-slate-600 dark:text-slate-300 font-semibold flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+                        <span id="motivationText">নিয়মিত পড়া শেষ করলে আত্মবিশ্বাস বাড়ে।</span>
+                    </span>
                 </div>
             </div>
         </section>
 
-        <!-- ================= HOMEWORK SECTION ================= -->
+        <!-- ================= HOMEWORK TRACKER SECTION ================= -->
         <section class="space-y-5">
-            <!-- Toolbar & Progress -->
             <div class="surface-card rounded-2xl p-5">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-                    <div>
+                    <div class="border-l-4 border-indigo-600 pl-3.5">
                         <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
                             আজকের পাঠ ও বাড়ির কাজ
                         </h2>
                         <p class="text-xs text-slate-500 dark:text-slate-400">
-                            প্রতিটি বিষয়ের কাজ শেষ হলে ডানপাশের বৃত্তে ক্লিক করে সম্পন্ন চিহ্নিত করো
+                            পড়া শেষ হলে টিক বাটনে ক্লিক করে সম্পন্ন চিহ্নিত করো ও প্রয়োজনে শেয়ার করো
                         </p>
                     </div>
 
-                    <!-- Progress Indicator -->
+                    <!-- Progress Bar -->
                     <div class="w-full md:w-64">
                         <div class="flex justify-between text-xs font-bold mb-1.5">
-                            <span class="text-slate-500 dark:text-slate-400">সম্পন্ন অগ্রগতি</span>
+                            <span class="text-slate-500 dark:text-slate-400">আজকের অগ্রগতি</span>
                             <span id="progressText" class="text-indigo-600 dark:text-indigo-400">০/১২ (০%)</span>
                         </div>
-                        <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
                             <div id="progressBar" class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Filter & Search Bar -->
+                <!-- Search & Filter -->
                 <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-between items-center">
                     <div class="relative w-full sm:w-72">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -318,10 +306,10 @@
                 </div>
             </div>
 
-            <!-- Cards Grid -->
-            <div id="homeworkGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <!-- Homework Grid -->
+            <div id="homeworkGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-            <!-- Empty State -->
+            <!-- Empty Search State -->
             <div id="emptyState" class="hidden surface-card rounded-2xl p-10 text-center">
                 <i data-lucide="folder-search" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
                 <h3 class="text-base font-bold text-slate-800 dark:text-slate-200">কোনো তথ্য পাওয়া যায়নি</h3>
@@ -329,11 +317,10 @@
             </div>
         </section>
 
-        <!-- ================= LEARNING RESOURCES ================= -->
+        <!-- ================= IMPORTANT RESOURCES ================= -->
         <section class="space-y-4">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">সহায়ক লার্নিং প্ল্যাটফর্ম</h2>
-                <span class="text-xs text-slate-400 font-medium">অনলাইন ক্লাস ও নোটস</span>
+            <div class="border-l-4 border-emerald-600 pl-3.5">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">গুরুত্বপূর্ণ রিসোর্স</h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -343,7 +330,7 @@
                     </div>
                     <div class="min-w-0">
                         <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition truncate">রেদওয়ান মেথড</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">ইউটিউব ভিডিও লেকচার</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">ইউটিউব ক্লাস ও গাইড</p>
                     </div>
                 </a>
 
@@ -353,7 +340,7 @@
                     </div>
                     <div class="min-w-0">
                         <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition truncate">এসিএস ফিউচার</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">একাডেমিক ক্লাস ও গাইড</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">একাডেমিক ভিডিও ক্লাস</p>
                     </div>
                 </a>
 
@@ -373,36 +360,28 @@
                     </div>
                     <div class="min-w-0">
                         <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition truncate">১০ মিনিট স্কুল</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">স্মার্ট নোটস ও কুইজ</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">নোটস ও কুইজ রিসোর্স</p>
                     </div>
                 </a>
             </div>
         </section>
 
-        <!-- ================= COMMUNITY STRIP ================= -->
-        <section class="surface-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-l-4 border-l-indigo-600">
-            <div class="text-center sm:text-left">
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-                    অফিসিয়াল স্টুডেন্ট কমিউনিটি গ্রুপ
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                    স্কুলের জরুরি নোটিশ ও সহপাঠীদের সাথে নোট আদান-প্রদানের জন্য যুক্ত থাকো।
-                </p>
+        <!-- ================= FACEBOOK GROUP SECTION ================= -->
+        <section class="max-w-3xl mx-auto">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 dark:from-slate-800 dark:to-slate-900 rounded-2xl p-6 text-white text-center shadow-lg border dark:border-slate-700 transition-transform duration-300 hover:-translate-y-1">
+                <p class="text-lg font-bold mb-3">আরো গুরুত্বপূর্ণ তথ্য পেতে জয়েন হন</p>
+                <a href="https://facebook.com/groups/3578242768933993/" target="_blank" class="inline-flex items-center justify-center bg-white text-blue-700 hover:bg-blue-50 px-6 py-2.5 rounded-full font-extrabold text-sm transition shadow-md gap-2">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    ফেসবুক গ্রুপ
+                </a>
             </div>
-            <a href="https://facebook.com/groups/3578242768933993/" target="_blank" class="shrink-0 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm">
-                <i data-lucide="users" class="w-4 h-4"></i>
-                ফেসবুক গ্রুপে জয়েন করুন
-            </a>
         </section>
 
     </main>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b0f19] py-5 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <p>চিলড্রেনস হোম পাবলিক স্কুল • নবম শ্রেণী একাডেমিক পোর্টাল</p>
-            <p>ওয়েবসাইটটি নির্মাতা: <strong class="text-slate-800 dark:text-slate-200 font-bold">ফাহিম ফয়সাল</strong></p>
-        </div>
+    <footer class="text-center mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 px-4">
+        <p class="text-sm text-slate-500 dark:text-slate-400">ওয়েবসাইটটি নির্মাতা: <strong>ফাহিম ফয়সাল</strong></p>
     </footer>
 
     <!-- ================= TOAST NOTIFICATION ================= -->
@@ -416,7 +395,7 @@
     <!-- ================= MODALS ================= -->
 
     <!-- 1. Homework Detail Modal -->
-    <div id="hwDetailModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
+    <div id="hwDetailModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
         <div class="modal-dialog surface-card rounded-2xl max-w-md w-full p-6">
             <div class="flex justify-between items-start mb-4">
                 <div>
@@ -445,10 +424,10 @@
     </div>
 
     <!-- 2. Routine Modal -->
-    <div id="routineModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
-        <div class="modal-dialog surface-card rounded-2xl max-w-md w-full p-6">
+    <div id="routineModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
+        <div class="modal-dialog surface-card rounded-2xl max-w-lg w-full p-6">
             <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
-                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">সাপ্তাহিক পরীক্ষার রুটিন</h2>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">সাপ্তাহিক পরীক্ষার রুটিন</h2>
                 <button onclick="closeModal('routineModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -458,27 +437,30 @@
     </div>
 
     <!-- 3. Syllabus Modal -->
-    <div id="syllabusModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
+    <div id="syllabusModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
         <div class="modal-dialog surface-card rounded-2xl max-w-2xl w-full p-5 sm:p-6 max-h-[85vh] flex flex-col">
             <div class="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
-                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">একাডেমিক সিলেবাস</h2>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    📖 একাডেমিক সিলেবাস
+                </h2>
                 <button onclick="closeModal('syllabusModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <div class="flex bg-slate-100 dark:bg-slate-900 p-1 rounded-xl my-4 text-xs sm:text-sm font-bold border border-slate-200/60 dark:border-slate-800">
-                <button id="weeklyTabBtn" onclick="switchSyllabusTab('weekly')" class="flex-1 py-2 px-3 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition">
-                    সাপ্তাহিক পরীক্ষা
+                <button id="weeklyTabBtn" onclick="switchSyllabusTab('weekly')" class="flex-1 py-2.5 px-3 rounded-lg bg-emerald-600 text-white shadow-sm transition">
+                    সাপ্তাহিক পরীক্ষার সিলেবাস
                 </button>
-                <button id="termTabBtn" onclick="switchSyllabusTab('term')" class="flex-1 py-2 px-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-                    দ্বিতীয় সাময়িক পরীক্ষা
+                <button id="termTabBtn" onclick="switchSyllabusTab('term')" class="flex-1 py-2.5 px-3 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+                    দ্বিতীয় সাময়িক পরীক্ষার সিলেবাস
                 </button>
             </div>
 
             <div class="overflow-y-auto flex-1 pr-1 space-y-2.5">
                 <div id="weeklySyllabusContent" class="space-y-2.5"></div>
                 <div id="termSyllabusContent" class="space-y-2 hidden">
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-medium">💡 যেকোনো বিষয়ের উপর ক্লিক করে বিস্তারিত সিলেবাস দেখুন:</p>
                     <div id="accordionContainer" class="space-y-2"></div>
                 </div>
             </div>
@@ -486,7 +468,7 @@
     </div>
 
     <!-- 4. Study Focus Timer Modal -->
-    <div id="studyTimerModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
+    <div id="studyTimerModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
         <div class="modal-dialog surface-card rounded-2xl max-w-xs w-full p-6 text-center">
             <div class="flex justify-between items-center mb-3">
                 <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">স্টাডি ফোকাস টাইমার</span>
@@ -508,7 +490,7 @@
     </div>
 
     <!-- 5. Personal Notebook Modal -->
-    <div id="quickNoteModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
+    <div id="quickNoteModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[200] hidden flex items-center justify-center p-4">
         <div class="modal-dialog surface-card rounded-2xl max-w-md w-full p-6">
             <div class="flex justify-between items-center mb-3">
                 <h3 class="text-base font-extrabold text-slate-900 dark:text-white">ব্যক্তিগত নোটবুক</h3>
@@ -525,7 +507,7 @@
         </div>
     </div>
 
-    <!-- ================= APPLICATION LOGIC ================= -->
+    <!-- ================= JAVASCRIPT ================= -->
     <script>
         const noticeText = "আগামী শনিবার জীববিজ্ঞান এবং পদার্থবিজ্ঞান বিষয়ের সাপ্তাহিক পরীক্ষা অনুষ্ঠিত হবে। প্রস্তুতি নিয়ে আসার জন্য অনুরোধ করা হলো।";
         
@@ -589,16 +571,22 @@
             return str.split('').map(d => numMap[d] !== undefined ? numMap[d] : d).join('');
         }
 
-        function updateThemeIcons(isDark) {
-            document.getElementById('themeIconSun').classList.toggle('hidden', !isDark);
-            document.getElementById('themeIconMoon').classList.toggle('hidden', isDark);
-        }
-
         function toggleDarkMode() {
             const html = document.documentElement;
-            const isDark = html.classList.toggle('dark');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            updateThemeIcons(isDark);
+            const darkIcon = document.getElementById('darkIcon');
+            const darkText = document.getElementById('darkText');
+
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                if (darkIcon) darkIcon.innerText = '🌙';
+                if (darkText) darkText.innerText = 'ডার্ক মোড';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                if (darkIcon) darkIcon.innerText = '☀️';
+                if (darkText) darkText.innerText = 'লাইট মোড';
+                localStorage.setItem('theme', 'dark');
+            }
         }
 
         function openModal(id) {
@@ -634,32 +622,28 @@
                     return `
                         <article style="animation-delay: ${idx * 35}ms" class="reveal-item surface-card hw-card rounded-2xl p-5 flex flex-col justify-between ${isDone ? 'border-emerald-500/50 dark:border-emerald-500/40 bg-emerald-50/20 dark:bg-emerald-950/10' : ''}">
                             <div>
-                                <!-- Header Row -->
                                 <div class="flex items-start justify-between gap-3 mb-3.5">
                                     <div class="flex items-center gap-3">
                                         <div class="w-10 h-10 rounded-xl ${item.accent} flex items-center justify-center shrink-0">
                                             <i data-lucide="${item.lucideIcon}" class="w-5 h-5"></i>
                                         </div>
                                         <div>
-                                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug ${isDone ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${item.name}</h3>
-                                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${item.teacher}</p>
+                                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug ${isDone ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${item.name}</h3>
+                                            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">শিক্ষক: ${item.teacher}</p>
                                         </div>
                                     </div>
 
-                                    <!-- Interactive Check Button -->
                                     <button onclick="toggleHwComplete('${item.id}')" aria-label="সম্পন্ন চিহ্নিত করুন"
                                         class="w-7 h-7 rounded-full flex items-center justify-center border transition-all shrink-0 ${isDone ? 'bg-emerald-600 border-emerald-600 text-white check-pop' : 'border-slate-300 dark:border-slate-700 text-transparent hover:border-indigo-500'}">
                                         <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
                                     </button>
                                 </div>
 
-                                <!-- Body Text -->
-                                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+                                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 leading-relaxed mb-4">
                                     ${item.text}
                                 </p>
                             </div>
 
-                            <!-- Footer Meta -->
                             <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
                                 <span class="font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                     ${item.tag}
@@ -694,6 +678,11 @@
             const percent = Math.round((done / total) * 100);
             document.getElementById('progressBar').style.width = `${percent}%`;
             document.getElementById('progressText').innerText = `${toBanglaNum(done, false)}/${toBanglaNum(total, false)} (${toBanglaNum(percent, false)}%)`;
+
+            const motText = document.getElementById('motivationText');
+            if (done === 0) motText.innerText = "আজকের পড়া শুরু করার এখনই সেরা সময়।";
+            else if (done < total) motText.innerText = `দারুণ! ইতোমধ্যে ${toBanglaNum(done, false)}টি বিষয়ের পড়া শেষ করেছো।`;
+            else motText.innerText = "অসাধারণ! আজকের সব বিষয়ের পড়া সম্পন্ন হয়েছে।";
         }
 
         function setFilter(filterType) {
@@ -739,17 +728,14 @@
             const weeklyContent = document.getElementById('weeklySyllabusContent');
             const termContent = document.getElementById('termSyllabusContent');
 
-            const activeClass = "flex-1 py-2 px-3 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition";
-            const inactiveClass = "flex-1 py-2 px-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
-
             if (tab === 'weekly') {
-                weeklyBtn.className = activeClass;
-                termBtn.className = inactiveClass;
+                weeklyBtn.className = "flex-1 py-2.5 px-3 rounded-lg bg-emerald-600 text-white shadow-sm transition";
+                termBtn.className = "flex-1 py-2.5 px-3 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
                 weeklyContent.classList.remove('hidden');
                 termContent.classList.add('hidden');
             } else {
-                termBtn.className = activeClass;
-                weeklyBtn.className = inactiveClass;
+                termBtn.className = "flex-1 py-2.5 px-3 rounded-lg bg-emerald-600 text-white shadow-sm transition";
+                weeklyBtn.className = "flex-1 py-2.5 px-3 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
                 termContent.classList.remove('hidden');
                 weeklyContent.classList.add('hidden');
             }
@@ -847,13 +833,15 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const isDark = localStorage.getItem('theme') === 'dark';
-            if (isDark) document.documentElement.classList.add('dark');
-            updateThemeIcons(isDark);
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('darkIcon').innerText = '☀️';
+                document.getElementById('darkText').innerText = 'লাইট মোড';
+            }
 
             document.getElementById('displayNotice').innerText = noticeText;
             document.getElementById('currentDate').innerText = new Date().toLocaleDateString('bn-BD', { 
-                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+                year: 'numeric', month: 'long', day: 'numeric' 
             });
 
             document.getElementById('routineList').innerHTML = routineData.map(item => `
@@ -867,9 +855,9 @@
             `).join('');
 
             document.getElementById('weeklySyllabusContent').innerHTML = weeklySyllabusData.map(item => `
-                <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 rounded-xl">
-                    <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">${item.subject}</h4>
-                    <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">${item.topics}</p>
+                <div class="p-4 bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 rounded-xl">
+                    <h4 class="font-bold text-emerald-900 dark:text-emerald-300 text-sm mb-1">📌 ${item.subject}</h4>
+                    <p class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">${item.topics}</p>
                 </div>
             `).join('');
 
@@ -877,7 +865,7 @@
                 <div class="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden bg-white dark:bg-slate-900">
                     <button onclick="toggleAccordion('${item.id}')" class="w-full flex justify-between items-center p-3.5 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
                         <span class="font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-sm flex items-center gap-2.5">
-                            <span class="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] flex items-center justify-center font-bold">${toBanglaNum(index + 1, false)}</span>
+                            <span class="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs flex items-center justify-center font-black">${toBanglaNum(index + 1, false)}</span>
                             ${item.subject}
                         </span>
                         <i id="icon-${item.id}" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
