@@ -1,242 +1,458 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Class 9 Academic Portal | CHPS</title>
+    <title>Class 9 Academic Portal | CHPS - v2.0</title>
     
-    <!-- ১. Tailwind CDN (সবার আগে লোড হবে) -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- ২. Tailwind Configuration -->
     <script>
         tailwind.config = {
             darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Baloo Da 2"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(3deg)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
         }
     </script>
     
+    <!-- Google Fonts: Baloo Da 2 -->
     <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         body { 
             font-family: 'Baloo Da 2', sans-serif; 
-            background-color: #f8fafc; 
-            color: #1e293b;
-            background-image: 
-                radial-gradient(#3b82f6 0.75px, transparent 0.75px), 
-                radial-gradient(#3b82f6 0.75px, #f8fafc 0.75px);
-            background-size: 30px 30px;
-            background-position: 0 0, 15px 15px;
-            position: relative;
-            transition: background-color 0.3s, color 0.3s;
+            background-color: #f1f5f9; 
+            color: #0f172a;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* 🌙 Dark Mode Body Styling */
         html.dark body {
-            background-color: #0f172a;
-            color: #f1f5f9;
-            background-image: 
-                radial-gradient(#38bdf8 0.75px, transparent 0.75px), 
-                radial-gradient(#38bdf8 0.75px, #0f172a 0.75px);
+            background-color: #090d16;
+            color: #f8fafc;
         }
 
-        .edu-bg-decor {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
+        /* Subtle Grid Background */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        html.dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+        }
+
+        /* Modern Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+        }
+        html.dark .glass-panel {
+            background: rgba(17, 24, 39, 0.75);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Hero Gradient */
+        .hero-mesh {
+            background: linear-gradient(125deg, #1e3a8a 0%, #2563eb 50%, #0284c7 100%);
+            position: relative;
             overflow: hidden;
-            opacity: 0.04;
+        }
+        html.dark .hero-mesh {
+            background: linear-gradient(125deg, #0f172a 0%, #1e1b4b 50%, #0c4a6e 100%);
         }
 
-        .edu-shape {
-            position: absolute;
-            font-size: 120px;
-            font-weight: bold;
-            color: #1e3a8a;
-            user-select: none;
+        /* Subject Card Hover & Glow */
+        .hw-card {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
         }
-        html.dark .edu-shape { color: #38bdf8; }
-
-        .nav-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
-        html.dark .nav-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
-
-        .glass-card { 
-            background: rgba(255, 255, 255, 0.95); 
-            backdrop-filter: blur(4px); 
-            border: 1px solid #e2e8f0; 
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
-            transition: all 0.3s;
-        }
-        html.dark .glass-card {
-            background: rgba(30, 41, 59, 0.9);
-            border-color: #334155;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-        }
-
-        /* 🛠️ ডার্ক মোডে বাড়ির কাজের টেক্সট স্পষ্ট করার ফিক্স */
-        html.dark .homework-text, 
-        html.dark .homework-text strong {
-            color: #f1f5f9 !important;
-        }
-
-        .subject-card { transition: all 0.3s; border-bottom: 3px solid transparent; }
-        .subject-card:hover { border-bottom-color: #3b82f6; transform: translateY(-4px); }
-
-        .permanent-shadow-card {
-            box-shadow: 0 12px 30px -5px rgba(37, 99, 235, 0.4), 0 8px 15px -6px rgba(37, 99, 235, 0.3);
-            transform: translateY(-2px);
-            transition: all 0.3s ease;
-        }
-        .permanent-shadow-card:hover {
+        .hw-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 20px 35px -5px rgba(37, 99, 235, 0.5), 0 12px 18px -6px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 20px 35px -12px rgba(37, 99, 235, 0.18);
+        }
+        html.dark .hw-card:hover {
+            box-shadow: 0 20px 35px -12px rgba(56, 189, 248, 0.15);
+        }
+        .hw-card.completed-card {
+            opacity: 0.78;
+            border-color: #10b981 !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        /* Marquee Notice Animation */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
         }
     </style>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-F51P05MRNH"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-F51P05MRNH');
     </script>
 </head>
-<body class="pb-16 transition-colors duration-300">
+<body class="bg-grid-pattern min-h-screen flex flex-col justify-between">
 
-    <div class="edu-bg-decor">
-        <div class="edu-shape" style="top: 5%; left: 5%;">📚</div>
-        <div class="edu-shape" style="top: 25%; right: 8%;">✏️</div>
-        <div class="edu-shape" style="top: 50%; left: 10%;">🎓</div>
-        <div class="edu-shape" style="top: 75%; right: 12%;">📐</div>
-        <div class="edu-shape" style="top: 90%; left: 45%;">🔬</div>
-    </div>
-
-    <header class="nav-gradient text-white py-8 shadow-lg transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between items-center gap-4">
-            <div>
-                <h1 class="text-3xl font-extrabold tracking-tight">চিলড্রেনস হোম পাবলিক স্কুল</h1>
-                <p class="text-sm font-bold text-white mt-1">অধ্যক্ষ: ফজলুর রহমান</p>
-                <p class="text-xs font-semibold text-blue-200">পরিচালক: শামসুদ্দিন আহমেদ শাওন</p>
-                <p class="text-blue-100 font-medium mt-1">নবম শ্রেণী - একাডেমিক ড্যাশবোর্ড</p>
-            </div>
-            
+    <!-- ================= TOP NAVBAR ================= -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <!-- 🌙 ডার্ক মোড টগল বাটন -->
-                <button onclick="toggleDarkMode()" id="darkModeBtn" class="bg-white/20 hover:bg-white/30 p-2.5 rounded-xl backdrop-blur-sm border border-white/20 text-white transition flex items-center gap-1.5 text-xs font-bold" title="ডার্ক/লাইট মোড টগল">
-                    <span id="darkIcon">🌙</span>
-                    <span id="darkText">ডার্ক মোড</span>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white font-black text-xl shadow-md">
+                    CH
+                </div>
+                <div>
+                    <span class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white leading-none block">চিলড্রেনস হোম পাবলিক স্কুল</span>
+                    <span class="text-xs font-semibold text-blue-600 dark:text-sky-400">নবম শ্রেণী • স্মার্ট পোর্টাল</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Study Timer Trigger -->
+                <button onclick="openModal('studyTimerModal')" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold hover:bg-indigo-100 transition">
+                    <i data-lucide="timer" class="w-4 h-4"></i>
+                    <span>ফোকাস টাইমার</span>
                 </button>
 
-                <div class="text-right bg-white/20 px-4 py-2 rounded-lg backdrop-blur-sm">
-                    <p class="text-[10px] uppercase font-bold tracking-widest text-blue-50">আজকের তারিখ</p>
-                    <p id="currentDate" class="text-lg font-bold"></p>
+                <!-- Quick Note Trigger -->
+                <button onclick="openModal('quickNoteModal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold hover:bg-amber-100 transition" title="আমার নোটবুক">
+                    <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">নোটবুক</span>
+                </button>
+
+                <!-- Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" id="darkModeBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-700" title="থিম পরিবর্তন করুন">
+                    <span id="darkIcon" class="text-base leading-none">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO BANNER ================= -->
+    <header class="hero-mesh text-white pt-8 pb-16 px-4 sm:px-6">
+        <!-- Decorative SVG Shapes -->
+        <svg class="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none" viewBox="0 0 400 400" fill="none">
+            <circle cx="300" cy="100" r="140" stroke="white" stroke-width="24"/>
+            <circle cx="350" cy="300" r="90" stroke="white" stroke-width="16"/>
+            <path d="M50 350 L150 200 L250 350 Z" stroke="white" stroke-width="12"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Info -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-bold text-blue-100">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span id="currentDate">লোড হচ্ছে...</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                    স্বাগতম, <span class="text-cyan-300">নবম শ্রেণী</span> একাডেমিক ড্যাশবোর্ডে
+                </h1>
+
+                <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-blue-100 font-medium pt-1">
+                    <p class="flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-amber-300"></i> অধ্যক্ষ: <strong>ফজলুর রহমান</strong></p>
+                    <p class="flex items-center gap-1.5"><i data-lucide="user-check" class="w-4 h-4 text-cyan-300"></i> পরিচালক: <strong>শামসুদ্দিন আহমেদ শাওন</strong></p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="pt-3 flex flex-wrap gap-3">
+                    <button onclick="openModal('routineModal')" class="bg-white text-blue-900 hover:bg-blue-50 px-5 py-2.5 rounded-xl font-extrabold text-sm shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="calendar-days" class="w-4 h-4 text-blue-600"></i>
+                        পরীক্ষার রুটিন
+                    </button>
+                    <button onclick="openModal('syllabusModal')" class="bg-emerald-500 hover:bg-emerald-400 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                        একাডেমিক সিলেবাস
+                    </button>
+                    <button onclick="openModal('studyTimerModal')" class="sm:hidden bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-lg flex items-center gap-1.5">
+                        <i data-lucide="timer" class="w-4 h-4"></i>
+                        টাইমার
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Illustration & Countdown Card -->
+            <div class="lg:col-span-5">
+                <div class="bg-white/15 backdrop-blur-xl border border-white/25 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-slate-900 px-3 py-1 rounded-full">
+                            পরবর্তী সাপ্তাহিক পরীক্ষা
+                        </span>
+                        <i data-lucide="clock" class="w-5 h-5 text-cyan-200 animate-pulse"></i>
+                    </div>
+                    
+                    <h3 class="text-lg sm:text-xl font-bold text-white mb-1">জীববিজ্ঞান ও পদার্থবিজ্ঞান</h3>
+                    <p class="text-xs text-blue-100 mb-5">প্রতি শনিবার সকাল ৯:০০ ঘটিকায় অনুষ্ঠিত হয়</p>
+
+                    <div id="countdownTimer" class="grid grid-cols-4 gap-2.5 text-center">
+                        <div class="bg-slate-900/40 border border-white/15 rounded-2xl p-3">
+                            <span id="days" class="text-2xl sm:text-3xl font-black text-cyan-300 block leading-none">০০</span>
+                            <span class="text-[11px] font-bold text-blue-100 mt-1 block">দিন</span>
+                        </div>
+                        <div class="bg-slate-900/40 border border-white/15 rounded-2xl p-3">
+                            <span id="hours" class="text-2xl sm:text-3xl font-black text-cyan-300 block leading-none">০০</span>
+                            <span class="text-[11px] font-bold text-blue-100 mt-1 block">ঘণ্টা</span>
+                        </div>
+                        <div class="bg-slate-900/40 border border-white/15 rounded-2xl p-3">
+                            <span id="minutes" class="text-2xl sm:text-3xl font-black text-cyan-300 block leading-none">০০</span>
+                            <span class="text-[11px] font-bold text-blue-100 mt-1 block">মিনিট</span>
+                        </div>
+                        <div class="bg-slate-900/40 border border-white/15 rounded-2xl p-3">
+                            <span id="seconds" class="text-2xl sm:text-3xl font-black text-amber-300 block leading-none">০০</span>
+                            <span class="text-[11px] font-bold text-blue-100 mt-1 block">সেকেন্ড</span>
+                        </div>
+                    </div>
+                    <p id="examFinishedMsg" class="hidden text-center text-emerald-300 font-bold mt-3 text-base">🎉 পরীক্ষা শুরু হয়ে গেছে অথবা শেষ হয়েছে!</p>
                 </div>
             </div>
         </div>
     </header>
 
-    <div class="max-w-7xl mx-auto px-4 mt-6">
-        <div class="bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 p-4 rounded shadow-sm mb-6 dark:border-amber-600 transition-colors">
-            <div class="flex items-start">
-                <div class="flex-shrink-0 text-amber-600 dark:text-amber-400 font-bold mr-3">📢 নোটিশ:</div>
-                <div id="displayNotice" class="text-amber-900 dark:text-amber-200 font-semibold text-sm"></div>
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative z-20 flex-1 w-full">
+
+        <!-- Live Notice Bar -->
+        <div class="glass-panel rounded-2xl p-3.5 mb-8 border-l-4 border-l-amber-500 flex items-center gap-3 overflow-hidden">
+            <div class="bg-amber-500 text-white px-3 py-1 rounded-lg text-xs font-extrabold flex items-center gap-1.5 shrink-0 shadow-sm">
+                <i data-lucide="megaphone" class="w-4 h-4"></i>
+                নোটিশ
+            </div>
+            <div class="overflow-hidden flex-1">
+                <p id="displayNotice" class="text-sm font-bold text-slate-800 dark:text-amber-200 animate-marquee"></p>
             </div>
         </div>
 
-        <!-- ⏳ পরীক্ষার কাউন্টডাউন সেকশন -->
-        <div class="glass-card rounded-2xl p-6 text-center shadow-md max-w-2xl mx-auto">
-            <h3 class="text-lg font-bold text-blue-900 dark:text-blue-400 mb-1">⏳ পরবর্তী সাপ্তাহিক পরীক্ষার কাউন্টডাউন</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mb-4">বিষয়: জীববিজ্ঞান পত্র ও পদার্থবিজ্ঞান</p>
+        <!-- ================= HOMEWORK TRACKER & CONTROLS ================= -->
+        <section class="mb-12">
+            <!-- Header & Progress -->
+            <div class="glass-panel rounded-2xl p-5 mb-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-700/70">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </span>
+                            আজকের পাঠ ও বাড়ির কাজ
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">কাজ শেষ হলে কার্ডের টিক চিহ্নে ক্লিক করে তোমার অগ্রগতি ট্র্যাক করো</p>
+                    </div>
+
+                    <!-- Progress Bar Widget -->
+                    <div class="w-full md:w-72 bg-slate-100 dark:bg-slate-800/90 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-slate-600 dark:text-slate-300">বাড়ির কাজের অগ্রগতি</span>
+                            <span id="progressText" class="text-blue-600 dark:text-cyan-400">০/১২ সম্পন্ন (০%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">
+                            <div id="progressBar" class="bg-gradient-to-r from-blue-600 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Controls -->
+                <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-between items-center">
+                    <!-- Search Input -->
+                    <div class="relative w-full sm:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="searchInput" oninput="filterHomework()" placeholder="বিষয় বা শিক্ষকের নাম খুঁজুন..." 
+                            class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white">
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-full sm:w-auto text-xs font-bold">
+                        <button onclick="setFilter('all')" id="filter-all" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg bg-blue-600 text-white shadow-sm transition">সব বিষয়</button>
+                        <button onclick="setFilter('pending')" id="filter-pending" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">বাকি আছে</button>
+                        <button onclick="setFilter('completed')" id="filter-completed" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">সম্পন্ন</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Homework Cards Grid -->
+            <div id="homeworkGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             
-            <div id="countdownTimer" class="grid grid-cols-4 gap-3 max-w-md mx-auto">
-                <div class="bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 p-3 rounded-xl">
-                    <span id="days" class="text-2xl font-black text-blue-700 dark:text-blue-400 block">০০</span>
-                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300">দিন</span>
-                </div>
-                <div class="bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 p-3 rounded-xl">
-                    <span id="hours" class="text-2xl font-black text-blue-700 dark:text-blue-400 block">০০</span>
-                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300">ঘণ্টা</span>
-                </div>
-                <div class="bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 p-3 rounded-xl">
-                    <span id="minutes" class="text-2xl font-black text-blue-700 dark:text-blue-400 block">০০</span>
-                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300">মিনিট</span>
-                </div>
-                <div class="bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 p-3 rounded-xl">
-                    <span id="seconds" class="text-2xl font-black text-blue-700 dark:text-blue-400 block">০০</span>
-                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300">সেকেন্ড</span>
-                </div>
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-12 glass-panel rounded-2xl">
+                <div class="text-4xl mb-2">🔍</div>
+                <h3 class="text-lg font-bold text-slate-700 dark:text-slate-200">কোনো বিষয় পাওয়া যায়নি</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">অন্য কোনো নাম দিয়ে চেষ্টা করুন অথবা ফিল্টার পরিবর্তন করুন।</p>
             </div>
-            <p id="examFinishedMsg" class="hidden text-emerald-600 dark:text-emerald-400 font-bold mt-3 text-lg">🎉 পরীক্ষা শুরু হয়ে গেছে অথবা শেষ হয়েছে!</p>
-        </div>
-    </div>
+        </section>
 
-    <!-- 🔘 বাটন সেকশন -->
-    <div class="text-center mt-6 flex justify-center gap-4 flex-wrap">
-        <button onclick="document.getElementById('routineModal').classList.remove('hidden')" class="bg-blue-600 text-white px-6 py-2.5 rounded-full font-bold shadow-lg hover:bg-blue-700 transition flex items-center gap-2">
-            📅 পরীক্ষার রুটিন
-        </button>
-        <button onclick="document.getElementById('syllabusModal').classList.remove('hidden')" class="bg-emerald-600 text-white px-6 py-2.5 rounded-full font-bold shadow-lg hover:bg-emerald-700 transition flex items-center gap-2">
-            📖 পরীক্ষার সিলেবাস
-        </button>
-    </div>
-
-    <main class="max-w-7xl mx-auto px-4 mt-8">
-        <div class="mb-8 border-l-4 border-blue-600 pl-4">
-            <h2 class="text-xl font-bold dark:text-white">আজকের পাঠ ও বাড়ির কাজ</h2>
-        </div>
-        <div id="homeworkGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            
-        <div class="mt-12 mb-10">
-            <div class="border-l-4 border-emerald-600 pl-4 mb-6">
-                <h2 class="text-xl font-bold dark:text-white">গুরুত্বপূর্ণ রিসোর্স</h2>
+        <!-- ================= STUDY RESOURCES SECTION ================= -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </span>
+                    অনলাইন লার্নিং রিসোর্স
+                </h2>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <a href="https://youtube.com/@redwanhushen?si=s8gRhdGu6_ujt2EF" target="_blank" class="block p-4 bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:shadow-md transition text-center font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">রেদওয়ান মেথড</a>
-                <a href="https://youtube.com/@acsfutureschool?si=mE92ug-6XBztAzon" target="_blank" class="block p-4 bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:shadow-md transition text-center font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">এসিএস ফিউচার</a>
-                <a href="https://udvash.com/" target="_blank" class="block p-4 bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:shadow-md transition text-center font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">উদ্ভাস-উন্মেষ</a>
-                <a href="https://10minuteschool.com/" target="_blank" class="block p-4 bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:shadow-md transition text-center font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">১০ মিনিট স্কুল</a>
-            </div>
-        </div>
 
-        <!-- 🔵 ফেসবুক গ্রুপ সেকশন -->
-        <div class="mt-10 mb-8 max-w-2xl mx-auto">
-            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 dark:from-slate-800 dark:to-slate-900 rounded-2xl p-6 text-white text-center permanent-shadow-card border dark:border-slate-700">
-                <p class="text-lg font-bold mb-3">আরো গুরুত্বপূর্ণ তথ্য পেতে জয়েন হন</p>
-                <a href="https://facebook.com/groups/3578242768933993/" target="_blank" class="inline-flex items-center justify-center bg-white text-blue-700 hover:bg-blue-50 px-6 py-2.5 rounded-full font-extrabold text-sm transition shadow-md gap-2">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    ফেসবুক গ্রুপ
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="https://youtube.com/@redwanhushen?si=s8gRhdGu6_ujt2EF" target="_blank" class="group glass-panel p-4 rounded-2xl hover:border-red-400 transition-all flex items-center gap-3.5 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-red-100 dark:bg-red-950/60 text-red-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                        <i data-lucide="youtube" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 dark:text-white group-hover:text-red-600 transition">রেদওয়ান মেথড</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">ইউটিউব ক্লাস ও গাইডলাইন</p>
+                    </div>
+                </a>
+
+                <a href="https://youtube.com/@acsfutureschool?si=mE92ug-6XBztAzon" target="_blank" class="group glass-panel p-4 rounded-2xl hover:border-blue-400 transition-all flex items-center gap-3.5 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 dark:text-white group-hover:text-blue-600 transition">এসিএস ফিউচার</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">একাডেমিক ভিডিও লেকচার</p>
+                    </div>
+                </a>
+
+                <a href="https://udvash.com/" target="_blank" class="group glass-panel p-4 rounded-2xl hover:border-purple-400 transition-all flex items-center gap-3.5 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                        <i data-lucide="atom" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 dark:text-white group-hover:text-purple-600 transition">উদ্ভাস-উন্মেষ</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">মডেল টেস্ট ও সল্যুশন</p>
+                    </div>
+                </a>
+
+                <a href="https://10minuteschool.com/" target="_blank" class="group glass-panel p-4 rounded-2xl hover:border-emerald-400 transition-all flex items-center gap-3.5 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                        <i data-lucide="laptop" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 dark:text-white group-hover:text-emerald-600 transition">১০ মিনিট স্কুল</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">স্মার্ট নোটস ও কুইজ</p>
+                    </div>
                 </a>
             </div>
-        </div>
+        </section>
 
-        <footer class="text-center mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
-            <p class="text-sm text-slate-500 dark:text-slate-400">ওয়েবসাইটটি নির্মাতা: <strong>ফাহিম ফয়সাল</strong></p>
-        </footer>
+        <!-- ================= COMMUNITY BANNER ================= -->
+        <section class="mb-12">
+            <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-blue-500/30 dark:border-slate-700 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                <div class="space-y-2 text-center md:text-left relative z-10">
+                    <span class="inline-block px-3 py-1 bg-white/15 rounded-full text-xs font-bold text-cyan-300">অফিসিয়াল কমিউনিটি</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">স্কুলের সকল আপডেট ও গুরুত্বপূর্ণ তথ্য পেতে যুক্ত হও</h3>
+                    <p class="text-sm text-blue-100 max-w-xl">সহপাঠীদের সাথে নোট শেয়ার করতে এবং জরুরি নোটিশ সবার আগে জানতে আমাদের অফিসিয়াল ফেসবুক গ্রুপে জয়েন করো।</p>
+                </div>
+                <a href="https://facebook.com/groups/3578242768933993/" target="_blank" class="relative z-10 shrink-0 bg-white text-blue-800 hover:bg-blue-50 px-6 py-3.5 rounded-2xl font-extrabold text-sm shadow-lg transition transform hover:scale-105 flex items-center gap-2.5">
+                    <svg class="w-5 h-5 fill-current text-blue-600" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    ফেসবুক গ্রুপে জয়েন করুন
+                </a>
+            </div>
+        </section>
     </main>
 
-    <!-- 📅 রুটিন পপ-আপ -->
-    <div id="routineModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-800 dark:text-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border dark:border-slate-700">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-xl font-bold text-blue-900 dark:text-blue-400">সাপ্তাহিক পরীক্ষার রুটিন</h2>
-                <button onclick="document.getElementById('routineModal').classList.add('hidden')" class="text-slate-400 hover:text-red-500 font-bold">✕</button>
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white/80 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p>© ২০২৬ চিলড্রেনস হোম পাবলিক স্কুল (CHPS) • নবম শ্রেণী</p>
+            <p>ওয়েবসাইটটি নির্মাতা: <strong class="text-blue-600 dark:text-cyan-400 font-extrabold">ফাহিম ফয়সাল</strong></p>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. Homework Detail Modal -->
+    <div id="hwDetailModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 dark:text-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 animate-slide-up">
+            <div class="flex justify-between items-start mb-4">
+                <div class="flex items-center gap-3">
+                    <div id="modalSubjectIcon" class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl">📘</div>
+                    <div>
+                        <h3 id="modalSubjectName" class="text-xl font-extrabold text-slate-900 dark:text-white">বিষয়ের নাম</h3>
+                        <p id="modalTeacherName" class="text-xs font-bold text-blue-600 dark:text-cyan-400">শিক্ষক</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('hwDetailModal')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 hover:text-red-500 transition">✕</button>
+            </div>
+            
+            <div class="bg-slate-50 dark:bg-slate-900/70 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700 mb-5">
+                <p class="text-xs font-bold text-slate-400 uppercase mb-1">আজকের পড়া ও নির্দেশনা:</p>
+                <p id="modalHwContent" class="text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed"></p>
+            </div>
+
+            <div class="flex gap-2.5">
+                <button onclick="copyHomeworkText()" id="copyBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                    <i data-lucide="copy" class="w-4 h-4"></i> কপি করুন
+                </button>
+                <button onclick="shareWhatsApp()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-md">
+                    <i data-lucide="share-2" class="w-4 h-4"></i> শেয়ার করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Routine Modal -->
+    <div id="routineModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 dark:text-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 animate-slide-up">
+            <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-200 dark:border-slate-700">
+                <h2 class="text-xl font-extrabold text-blue-900 dark:text-cyan-400 flex items-center gap-2">
+                    📅 সাপ্তাহিক পরীক্ষার রুটিন
+                </h2>
+                <button onclick="closeModal('routineModal')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 hover:text-red-500 font-bold">✕</button>
             </div>
             <div id="routineList" class="space-y-3"></div>
         </div>
     </div>
 
-    <!-- 📖 সিলেবাস পপ-আপ -->
-    <div id="syllabusModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-800 dark:text-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col border dark:border-slate-700">
+    <!-- 3. Syllabus Modal -->
+    <div id="syllabusModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 dark:text-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col border border-slate-200 dark:border-slate-700 animate-slide-up">
             <div class="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700">
-                <h2 class="text-lg sm:text-xl font-bold text-emerald-800 dark:text-emerald-400 flex items-center gap-2">
+                <h2 class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
                     📖 একাডেমিক সিলেবাস
                 </h2>
-                <button onclick="document.getElementById('syllabusModal').classList.add('hidden')" class="text-slate-400 hover:text-red-500 font-bold text-xl px-2">✕</button>
+                <button onclick="closeModal('syllabusModal')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 hover:text-red-500 font-bold">✕</button>
             </div>
 
             <div class="flex bg-slate-100 dark:bg-slate-700 p-1 rounded-xl my-4 text-xs sm:text-sm font-bold">
@@ -258,13 +474,55 @@
         </div>
     </div>
 
+    <!-- 4. Pomodoro Focus Timer Modal -->
+    <div id="studyTimerModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 dark:text-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 text-center animate-slide-up">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">স্টাডি ফোকাস মোড</span>
+                <button onclick="closeModal('studyTimerModal')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 hover:text-red-500 font-bold">✕</button>
+            </div>
+            <h3 class="text-lg font-extrabold mt-2">মনোযোগ দিয়ে পড়ার টাইমার</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">টানা ২৫ মিনিট পড়ো, তারপর ৫ মিনিট বিরতি নাও</p>
+
+            <div class="w-44 h-44 mx-auto rounded-full border-8 border-indigo-500/20 flex items-center justify-center mb-6 relative bg-indigo-50/50 dark:bg-slate-900/60">
+                <span id="pomoDisplay" class="text-4xl font-black text-indigo-600 dark:text-indigo-400 tracking-wider">২৫:০০</span>
+            </div>
+
+            <div class="flex justify-center gap-3">
+                <button onclick="startPomo()" id="pomoStartBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-md transition">শুরু করো</button>
+                <button onclick="resetPomo()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 font-bold text-sm transition">রিসেট</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Student Quick Notes Modal -->
+    <div id="quickNoteModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-[200] hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 dark:text-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 animate-slide-up">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-extrabold flex items-center gap-2 text-amber-600 dark:text-amber-400">
+                    <i data-lucide="notebook-pen" class="w-5 h-5"></i> আমার ব্যক্তিগত নোটবুক
+                </h3>
+                <button onclick="closeModal('quickNoteModal')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 hover:text-red-500 font-bold">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">পরীক্ষার জরুরি পয়েন্ট বা মনে রাখার মতো কিছু এখানে লিখে রাখো (অটোমেটিক সেভ হবে):</p>
+            <textarea id="studentNoteArea" rows="6" oninput="saveStudentNote()" placeholder="এখানে তোমার নোট লেখো..." 
+                class="w-full p-3.5 rounded-2xl bg-amber-50/50 dark:bg-slate-900 border border-amber-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 leading-relaxed"></textarea>
+            <div class="flex justify-between items-center mt-2 text-xs text-slate-400">
+                <span id="noteSaveStatus">সেভ করা আছে ✓</span>
+                <button onclick="clearStudentNote()" class="text-red-500 hover:underline font-bold">মুছে ফেলুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
     <script>
+        // ১. মূল ডেটা (আগের সব তথ্য হুবহু রাখা হয়েছে + আইকন ও ক্যাটাগরি যোগ করা হয়েছে)
         const noticeText = "আগামী শনিবার জীববিজ্ঞান এবং পদার্থবিজ্ঞান বিষয়ের সাপ্তাহিক পরীক্ষা অনুষ্ঠিত হবে। প্রস্তুতি নিয়ে আসার জন্য অনুরোধ করা হলো।";
         
         const routineData = [
-            { day: "শনিবার", exam: "জীববিজ্ঞান ও পদার্থবিজ্ঞান" },
-            { day: "শনিবার", exam: "পরবর্তী" },
-            { day: "শনিবার", exam: "পরবর্তী" },
+            { day: "শনিবার", exam: "জীববিজ্ঞান ও পদার্থবিজ্ঞান", time: "সকাল ৯:০০ টা" },
+            { day: "শনিবার", exam: "পরবর্তী", time: "সকাল ৯:০০ টা" },
+            { day: "শনিবার", exam: "পরবর্তী", time: "সকাল ৯:০০ টা" },
         ];
 
         const weeklySyllabusData = [
@@ -288,45 +546,201 @@
         ];
 
         const homeworkData = [
-            { name: "বাংলা ১ম পত্র", teacher: "ইউসুফ আলী", text: "<strong>জীবন বিনিময় কবিতা পড়ানো হয়েছে এবং ঝরনার গান রচনাটি দ্বিতীয় সাময়িক এর সিলেবাস থেকে বাদ দেওয়া হয়েছে।</strong>" },
-            { name: "বাংলা ২য় পত্র", teacher: "ইউসুফ আলী", text: "<strong>বাংলা দ্বিতীয় পত্র পড়া আপাতত বন্ধ।</strong>" },
-            { name: "English 1st Paper", teacher: "Nirob Hasan", text: '<strong>আপাতত নেই।</strong>' },
-            { name: "English 2nd Paper", teacher: "Nirob Hasan", text: "<strong>National Flag🇧🇩 রচনা পড়া দেওয়া হয়েছে।</strong>" },
-            { name: "গণিত", teacher: "শফিকুল ইসলাম", text: "<strong>৬.২ এর উপপাদ্য ৭,১১,১২,১৪ বাড়ির কাজ এবং পরে আসতে বলা হয়েছে।</strong>" },
-            { name: "উচ্চতর গণিত", teacher: "বিদ্যাসাগর সূএধর", text: "<strong>আজ ক্লাস হয়নি।</strong>" },
-            { name: "পদার্থবিজ্ঞান", teacher: "নির্মলেন্দু ঘোষ(রাজন)", text: "<strong>ষষ্ঠ অধ্যায় অংক করানো হয়েছে।</strong>" },
-            { name: "রসায়ন", teacher: "মাহমুদুল হাসান", text: "<strong>১৫৩-১৫৭ পৃষ্ঠা পর্যন্ত পড়া।</strong>" },
-            { name: "জীববিজ্ঞান", teacher: "আমিরুল রশিদ", text: "<strong>তৃতীয় অধ্যায় এর গাইড থেকে জ্ঞানমূলক পড়া।</strong>" },
-            { name: "বাংলাদেশ ও বিশ্বপরিচয়", teacher: "সেলিম রেজা", text: "<strong>পঞ্চম অধ্যায় সম্পূর্ণ।</strong>" },
-            { name: "ডিজিটাল প্রযুক্তি", teacher: "জোবায়ের মানিক", text: "<strong>আগামী সপ্তাহে ক্লাস।</strong>" },
-            { name: "ধর্ম ও নৈতিক শিক্ষা", teacher: "মানসুর মন্ডল", text: "<strong>দ্বিতীয় অধ্যায় এর পাঠ ২৪ পড়া।</strong>" }
+            { id: "hw1", icon: "📖", color: "rose", name: "বাংলা ১ম পত্র", teacher: "ইউসুফ আলী", statusTag: "গুরুত্বপূর্ণ আপডেট", text: "জীবন বিনিময় কবিতা পড়ানো হয়েছে এবং ঝরনার গান রচনাটি দ্বিতীয় সাময়িক এর সিলেবাস থেকে বাদ দেওয়া হয়েছে।" },
+            { id: "hw2", icon: "✍️", color: "pink", name: "বাংলা ২য় পত্র", teacher: "ইউসুফ আলী", statusTag: "বিরতি", text: "বাংলা দ্বিতীয় পত্র পড়া আপাতত বন্ধ।" },
+            { id: "hw3", icon: "🔤", color: "sky", name: "English 1st Paper", teacher: "Nirob Hasan", statusTag: "নেই", text: "আপাতত নেই।" },
+            { id: "hw4", icon: "📝", color: "blue", name: "English 2nd Paper", teacher: "Nirob Hasan", statusTag: "মুখস্থ ও লেখা", text: "National Flag 🇧🇩 রচনা পড়া দেওয়া হয়েছে।" },
+            { id: "hw5", icon: "📐", color: "indigo", name: "গণিত", teacher: "শফিকুল ইসলাম", statusTag: "বাড়ির কাজ", text: "৬.২ এর উপপাদ্য ৭, ১১, ১২, ১৪ বাড়ির কাজ এবং পরে আসতে বলা হয়েছে।" },
+            { id: "hw6", icon: "📊", color: "violet", name: "উচ্চতর গণিত", teacher: "বিদ্যাসাগর সূএধর", statusTag: "ক্লাস হয়নি", text: "আজ ক্লাস হয়নি।" },
+            { id: "hw7", icon: "⚛️", color: "cyan", name: "পদার্থবিজ্ঞান", teacher: "নির্মলেন্দু ঘোষ(রাজন)", statusTag: "গাণিতিক সমস্যা", text: "ষষ্ঠ অধ্যায় অংক করানো হয়েছে।" },
+            { id: "hw8", icon: "🧪", color: "amber", name: "রসায়ন", teacher: "মাহমুদুল হাসান", statusTag: "পাঠ্যবই পড়া", text: "১৫৩-১৫৭ পৃষ্ঠা পর্যন্ত পড়া।" },
+            { id: "hw9", icon: "🧬", color: "emerald", name: "জীববিজ্ঞান", teacher: "আমিরুল রশিদ", statusTag: "জ্ঞানমূলক", text: "তৃতীয় অধ্যায় এর গাইড থেকে জ্ঞানমূলক পড়া।" },
+            { id: "hw10", icon: "🌍", color: "teal", name: "বাংলাদেশ ও বিশ্বপরিচয়", teacher: "সেলিম রেজা", statusTag: "সম্পূর্ণ অধ্যায়", text: "পঞ্চম অধ্যায় সম্পূর্ণ।" },
+            { id: "hw11", icon: "💻", color: "purple", name: "ডিজিটাল প্রযুক্তি", teacher: "জোবায়ের মানিক", statusTag: "আগামী সপ্তাহ", text: "আগামী সপ্তাহে ক্লাস।" },
+            { id: "hw12", icon: "🕌", color: "green", name: "ধর্ম ও নৈতিক শিক্ষা", teacher: "মানসুর মন্ডল", statusTag: "পাঠ পড়া", text: "দ্বিতীয় অধ্যায় এর পাঠ ২৪ পড়া।" }
         ];
 
-        function toggleDarkMode() {
-         const html = document.documentElement;
-            const darkIcon = document.getElementById('darkIcon');
-            const darkText = document.getElementById('darkText');
+        // স্টেট ম্যানেজমেন্ট
+        let completedHwIds = JSON.parse(localStorage.getItem('chps_completed_hw') || '[]');
+        let currentFilter = 'all';
+        let activeModalItem = null;
 
+        // বাংলা সংখ্যা কনভার্টার
+        function toBanglaNum(n, pad = true) {
+            const numMap = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            const str = pad ? String(n).padStart(2, '0') : String(n);
+            return str.split('').map(d => numMap[d] !== undefined ? numMap[d] : d).join('');
+        }
+
+        // ডার্ক মোড টগল
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const darkIcon = document.getElementById('darkIcon');
             if (html.classList.contains('dark')) {
                 html.classList.remove('dark');
-                if (darkIcon) darkIcon.innerText = '🌙';
-                if (darkText) darkText.innerText = 'ডার্ক মোড';
+                darkIcon.innerText = '🌙';
                 localStorage.setItem('theme', 'light');
             } else {
                 html.classList.add('dark');
-                if (darkIcon) darkIcon.innerText = '☀️';
-                if (darkText) darkText.innerText = 'লাইট মোড';
+                darkIcon.innerText = '☀️';
                 localStorage.setItem('theme', 'dark');
             }
         }
 
+        // মডাল ওপেন ও ক্লোজ
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // হোমওয়ার্ক রেন্ডারিং ও প্রোগ্রেস আপডেট
+        function renderHomework() {
+            const grid = document.getElementById('homeworkGrid');
+            const emptyState = document.getElementById('emptyState');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = homeworkData.filter(item => {
+                const isDone = completedHwIds.includes(item.id);
+                const matchesSearch = item.name.toLowerCase().includes(query) || 
+                                      item.teacher.toLowerCase().includes(query) || 
+                                      item.text.toLowerCase().includes(query);
+                if (!matchesSearch) return false;
+                if (currentFilter === 'completed') return isDone;
+                if (currentFilter === 'pending') return !isDone;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map((item, idx) => {
+                    const isDone = completedHwIds.includes(item.id);
+                    return `
+                        <div style="animation-delay: ${idx * 40}ms" class="animate-slide-up glass-panel rounded-2xl p-5 hw-card flex flex-col justify-between border-2 ${isDone ? 'completed-card border-emerald-500/60 bg-emerald-50/30 dark:bg-emerald-950/20' : 'border-transparent'}">
+                            <div>
+                                <!-- Top Row -->
+                                <div class="flex items-start justify-between gap-2 mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-slate-800 border border-blue-100 dark:border-slate-700 flex items-center justify-center text-xl shadow-sm">
+                                            ${item.icon}
+                                        </div>
+                                        <div>
+                                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug ${isDone ? 'line-through opacity-75' : ''}">${item.name}</h3>
+                                            <p class="text-xs font-semibold text-blue-600 dark:text-cyan-400">শিক্ষক: ${item.teacher}</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mark Complete Button -->
+                                    <button onclick="toggleHwComplete('${item.id}')" title="${isDone ? 'অসম্পন্ন করুন' : 'সম্পন্ন হিসেবে চিহ্নিত করুন'}" 
+                                        class="w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all shrink-0 ${isDone ? 'bg-emerald-500 border-emerald-500 text-white scale-110 shadow-md' : 'border-slate-300 dark:border-slate-600 text-transparent hover:border-emerald-500'}">
+                                        ✓
+                                    </button>
+                                </div>
+
+                                <!-- Tag -->
+                                <div class="mb-2.5">
+                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                        📌 ${item.statusTag}
+                                    </span>
+                                </div>
+
+                                <!-- Homework Text -->
+                                <p class="text-slate-800 dark:text-slate-200 text-sm sm:text-[15px] font-semibold leading-relaxed mb-4">
+                                    ${item.text}
+                                </p>
+                            </div>
+
+                            <!-- Card Footer Actions -->
+                            <div class="pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between text-xs">
+                                <span class="font-bold ${isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                                    ${isDone ? '● পড়া সম্পন্ন হয়েছে' : '○ পড়া বাকি আছে'}
+                                </span>
+                                <button onclick="openHwDetail('${item.id}')" class="text-blue-600 dark:text-cyan-400 hover:underline font-bold flex items-center gap-1">
+                                    বিস্তারিত / শেয়ার ↗
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            updateProgressUI();
+        }
+
+        // হোমওয়ার্ক সম্পন্ন টগল
+        function toggleHwComplete(id) {
+            if (completedHwIds.includes(id)) {
+                completedHwIds = completedHwIds.filter(item => item !== id);
+            } else {
+                completedHwIds.push(id);
+            }
+            localStorage.setItem('chps_completed_hw', JSON.stringify(completedHwIds));
+            renderHomework();
+        }
+
+        // প্রোগ্রেস বার আপডেট
+        function updateProgressUI() {
+            const total = homeworkData.length;
+            const done = completedHwIds.length;
+            const percent = Math.round((done / total) * 100);
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('progressText').innerText = `${toBanglaNum(done, false)}/${toBanglaNum(total, false)} সম্পন্ন (${toBanglaNum(percent, false)}%)`;
+        }
+
+        // ফিল্টার ও সার্চ
+        function setFilter(filterType) {
+            currentFilter = filterType;
+            ['all', 'pending', 'completed'].forEach(type => {
+                const btn = document.getElementById(`filter-${type}`);
+                if (type === filterType) {
+                    btn.className = "flex-1 sm:flex-initial px-4 py-1.5 rounded-lg bg-blue-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition";
+                }
+            });
+            renderHomework();
+        }
+
+        function filterHomework() {
+            renderHomework();
+        }
+
+        // বিস্তারিত মডাল ও শেয়ার
+        function openHwDetail(id) {
+            const item = homeworkData.find(h => h.id === id);
+            if (!item) return;
+            activeModalItem = item;
+            document.getElementById('modalSubjectIcon').innerText = item.icon;
+            document.getElementById('modalSubjectName').innerText = item.name;
+            document.getElementById('modalTeacherName').innerText = `শিক্ষক: ${item.teacher}`;
+            document.getElementById('modalHwContent').innerText = item.text;
+            openModal('hwDetailModal');
+        }
+
+        function copyHomeworkText() {
+            if (!activeModalItem) return;
+            const fullText = `📚 ${activeModalItem.name} (${activeModalItem.teacher})\n📝 পড়া: ${activeModalItem.text}\n— CHPS Class 9 Portal`;
+            navigator.clipboard.writeText(fullText);
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = "✓ কপি হয়েছে!";
+            setTimeout(() => { btn.innerHTML = `<i data-lucide="copy" class="w-4 h-4"></i> কপি করুন`; lucide.createIcons(); }, 2000);
+        }
+
+        function shareWhatsApp() {
+            if (!activeModalItem) return;
+            const fullText = encodeURIComponent(`*📚 ${activeModalItem.name}* (শিক্ষক: ${activeModalItem.teacher})\n*📝 আজকের পড়া:* ${activeModalItem.text}\n\n— চিলড্রেনস হোম পাবলিক স্কুল (নবম শ্রেণী)`);
+            window.open(`https://wa.me/?text=${fullText}`, '_blank');
+        }
+
+        // সিলেবাস ট্যাব ও অ্যাকর্ডিয়ন
         function switchSyllabusTab(tab) {
             const weeklyBtn = document.getElementById('weeklyTabBtn');
             const termBtn = document.getElementById('termTabBtn');
             const weeklyContent = document.getElementById('weeklySyllabusContent');
             const termContent = document.getElementById('termSyllabusContent');
-
-            if (!weeklyBtn || !termBtn || !weeklyContent || !termContent) return;
 
             if (tab === 'weekly') {
                 weeklyBtn.className = "flex-1 py-2.5 px-3 rounded-lg transition-all duration-200 bg-emerald-600 text-white shadow-sm";
@@ -344,23 +758,16 @@
         function toggleAccordion(id) {
             const content = document.getElementById(`content-${id}`);
             const icon = document.getElementById(`icon-${id}`);
-
-            if (content && icon) {
-                if (content.classList.contains('hidden')) {
-                    content.classList.remove('hidden');
-                    icon.style.transform = 'rotate(180deg)';
-                } else {
-                    content.classList.add('hidden');
-                    icon.style.transform = 'rotate(0deg)';
-                }
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
             }
         }
 
-        function toBanglaNum(n) {
-            const numMap = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-            return String(n).padStart(2, '0').split('').map(d => numMap[d] || d).join('');
-        }
-
+        // পরীক্ষার কাউন্টডাউন টাইমার
         function getNextSaturday() {
             const today = new Date();
             const dayOfWeek = today.getDay();
@@ -376,109 +783,138 @@
 
         function runTimer() {
             const examTime = getNextSaturday().getTime();
-
             function updateUI() {
                 const now = new Date().getTime();
                 const diff = examTime - now;
-
-                const timerEl = document.getElementById('countdownTimer');
-                const msgEl = document.getElementById('examFinishedMsg');
-
                 if (diff <= 0) {
-                    if (timerEl) timerEl.classList.add('hidden');
-                    if (msgEl) msgEl.classList.remove('hidden');
+                    document.getElementById('countdownTimer').classList.add('hidden');
+                    document.getElementById('examFinishedMsg').classList.remove('hidden');
                     return;
                 }
-
                 const d = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
                 const m = Math.floor((diff / 1000 / 60) % 60);
                 const s = Math.floor((diff / 1000) % 60);
 
-                const dEl = document.getElementById('days');
-                const hEl = document.getElementById('hours');
-                const mEl = document.getElementById('minutes');
-                const sEl = document.getElementById('seconds');
-
-                if (dEl) dEl.innerText = toBanglaNum(d);
-                if (hEl) hEl.innerText = toBanglaNum(h);
-                if (mEl) mEl.innerText = toBanglaNum(m);
-                if (sEl) sEl.innerText = toBanglaNum(s);
+                document.getElementById('days').innerText = toBanglaNum(d);
+                document.getElementById('hours').innerText = toBanglaNum(h);
+                document.getElementById('minutes').innerText = toBanglaNum(m);
+                document.getElementById('seconds').innerText = toBanglaNum(s);
             }
-
             updateUI();
             setInterval(updateUI, 1000);
         }
 
+        // পমোডোরো স্টাডি টাইমার
+        let pomoSeconds = 25 * 60;
+        let pomoInterval = null;
+        function updatePomoDisplay() {
+            const m = Math.floor(pomoSeconds / 60);
+            const s = pomoSeconds % 60;
+            document.getElementById('pomoDisplay').innerText = `${toBanglaNum(m)}:${toBanglaNum(s)}`;
+        }
+        function startPomo() {
+            const btn = document.getElementById('pomoStartBtn');
+            if (pomoInterval) {
+                clearInterval(pomoInterval);
+                pomoInterval = null;
+                btn.innerText = "চালিয়ে যাও";
+                return;
+            }
+            btn.innerText = "বিরতি (Pause)";
+            pomoInterval = setInterval(() => {
+                if (pomoSeconds > 0) {
+                    pomoSeconds--;
+                    updatePomoDisplay();
+                } else {
+                    clearInterval(pomoInterval);
+                    pomoInterval = null;
+                    alert("🎉 দারুণ! ২৫ মিনিট পড়া শেষ হয়েছে। এবার ৫ মিনিট বিশ্রাম নাও!");
+                    resetPomo();
+                }
+            }, 1000);
+        }
+        function resetPomo() {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            pomoSeconds = 25 * 60;
+            updatePomoDisplay();
+            document.getElementById('pomoStartBtn').innerText = "শুরু করো";
+        }
+
+        // ব্যক্তিগত নোটবুক সেভ
+        function saveStudentNote() {
+            const val = document.getElementById('studentNoteArea').value;
+            localStorage.setItem('chps_student_note', val);
+            document.getElementById('noteSaveStatus').innerText = "এইমাত্র সেভ হয়েছে ✓";
+        }
+        function clearStudentNote() {
+            if (confirm("তুমি কি তোমার লেখা নোটটি মুছে ফেলতে চাও?")) {
+                document.getElementById('studentNoteArea').value = "";
+                localStorage.removeItem('chps_student_note');
+                document.getElementById('noteSaveStatus').innerText = "মুছে ফেলা হয়েছে";
+            }
+        }
+
+        // পেজ লোড ইনিশিয়ালাইজেশন
         window.addEventListener('DOMContentLoaded', () => {
+            // থিম সেটআপ
             if (localStorage.getItem('theme') === 'dark') {
                 document.documentElement.classList.add('dark');
-                const darkIcon = document.getElementById('darkIcon');
-                const darkText = document.getElementById('darkText');
-                if (darkIcon) darkIcon.innerText = '☀️';
-                if (darkText) darkText.innerText = 'লাইট মোড';
+                document.getElementById('darkIcon').innerText = '☀️';
             }
 
-            const noticeEl = document.getElementById('displayNotice');
-            if (noticeEl) noticeEl.innerText = noticeText;
-            
-            const routineEl = document.getElementById('routineList');
-            if (routineEl) {
-                routineEl.innerHTML = routineData.map(item => `
-                    <div class="flex justify-between p-3 bg-blue-50 dark:bg-slate-700/60 rounded-lg">
-                        <span class="font-bold">${item.day}</span>
-                        <span class="text-blue-700 dark:text-blue-300">${item.exam}</span>
+            // নোটিশ ও তারিখ
+            document.getElementById('displayNotice').innerText = noticeText;
+            document.getElementById('currentDate').innerText = new Date().toLocaleDateString('bn-BD', { 
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+            });
+
+            // রুটিন রেন্ডার
+            document.getElementById('routineList').innerHTML = routineData.map(item => `
+                <div class="flex justify-between items-center p-3.5 bg-blue-50/80 dark:bg-slate-700/60 rounded-xl border border-blue-100 dark:border-slate-600">
+                    <div>
+                        <span class="font-extrabold text-slate-900 dark:text-white block">${item.day}</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-300">সময়: ${item.time}</span>
                     </div>
-                `).join('');
-            }
+                    <span class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs sm:text-sm font-bold">${item.exam}</span>
+                </div>
+            `).join('');
 
-            const weeklyEl = document.getElementById('weeklySyllabusContent');
-            if (weeklyEl) {
-                weeklyEl.innerHTML = weeklySyllabusData.map(item => `
-                    <div class="p-3.5 bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-800/50 rounded-xl">
-                        <h4 class="font-bold text-emerald-900 dark:text-emerald-300 text-sm mb-1">📌 ${item.subject}</h4>
-                        <p class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">${item.topics}</p>
+            // সাপ্তাহিক সিলেবাস রেন্ডার
+            document.getElementById('weeklySyllabusContent').innerHTML = weeklySyllabusData.map(item => `
+                <div class="p-4 bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 rounded-2xl">
+                    <h4 class="font-extrabold text-emerald-900 dark:text-emerald-300 text-sm sm:text-base mb-1">📌 ${item.subject}</h4>
+                    <p class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">${item.topics}</p>
+                </div>
+            `).join('');
+
+            // দ্বিতীয় সাময়িক সিলেবাস অ্যাকর্ডিয়ন রেন্ডার
+            document.getElementById('accordionContainer').innerHTML = termSyllabusData.map((item, index) => `
+                <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-800 shadow-sm">
+                    <button onclick="toggleAccordion('${item.id}')" class="w-full flex justify-between items-center p-3.5 text-left bg-slate-50 dark:bg-slate-700/50 hover:bg-blue-50/60 dark:hover:bg-slate-700 transition">
+                        <span class="font-bold text-slate-800 dark:text-slate-200 text-sm sm:text-base flex items-center gap-2.5">
+                            <span class="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-xs flex items-center justify-center font-black">${toBanglaNum(index + 1, false)}</span>
+                            ${item.subject}
+                        </span>
+                        <svg id="icon-${item.id}" class="w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="content-${item.id}" class="hidden p-4 bg-white dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        ${item.topics}
                     </div>
-                `).join('');
-            }
+                </div>
+            `).join('');
 
-            const accordionEl = document.getElementById('accordionContainer');
-            if (accordionEl) {
-                accordionEl.innerHTML = termSyllabusData.map((item, index) => `
-                    <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-800 shadow-sm">
-                        <button onclick="toggleAccordion('${item.id}')" class="w-full flex justify-between items-center p-3.5 text-left bg-slate-50 dark:bg-slate-700/50 hover:bg-blue-50/60 dark:hover:bg-slate-700 transition duration-150">
-                            <span class="font-bold text-slate-800 dark:text-slate-200 text-sm sm:text-base flex items-center gap-2">
-                                <span class="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-xs flex items-center justify-center font-black">${index + 1}</span>
-                                ${item.subject}
-                            </span>
-                            <svg id="icon-${item.id}" class="w-4 h-4 text-slate-500 dark:text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        <div id="content-${item.id}" class="hidden p-4 bg-white dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
-                            ${item.topics}
-                        </div>
-                    </div>
-                `).join('');
-            }
-            
-            const hwGrid = document.getElementById('homeworkGrid');
-            if (hwGrid) {
-                hwGrid.innerHTML = homeworkData.map(item => `
-                    <div class="glass-card rounded-xl p-6 subject-card">
-                        <h3 class="text-lg font-bold text-blue-900 dark:text-blue-400 mb-1">${item.name}</h3>
-                        <p class="text-xs text-blue-600 dark:text-blue-300 font-semibold mb-3 uppercase tracking-wide">শিক্ষক: ${item.teacher}</p>
-                        <p class="text-slate-800 dark:text-slate-200 text-sm leading-relaxed homework-text">${item.text}</p>
-                    </div>
-                `).join('');
-            }
+            // সেভ করা নোট লোড
+            const savedNote = localStorage.getItem('chps_student_note');
+            if (savedNote) document.getElementById('studentNoteArea').value = savedNote;
 
-            const dateEl = document.getElementById('currentDate');
-            if (dateEl) {
-                dateEl.innerText = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
-            }
-
+            // হোমওয়ার্ক ও টাইমার চালু
+            renderHomework();
             runTimer();
+            lucide.createIcons();
         });
     </script>
 </body>
